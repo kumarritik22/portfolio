@@ -1,4 +1,5 @@
-import { forwardRef, useRef } from "react"
+import gsap, { ScrollTrigger, SplitText, useGSAP } from "@/libs/gsap.js";
+import { forwardRef, useRef } from "react";
 
 const TextReveal = forwardRef((
     {
@@ -15,6 +16,13 @@ const TextReveal = forwardRef((
     ref) => {
 
         const wrapperRef = useRef(null);
+        const splitRef = useRef(null);
+
+        useGSAP(() => {
+
+        }, {
+            scope: wrapperRef
+        });
 
     return (
         <div
