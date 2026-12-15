@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
 
-const CARD_W = 300;
-const CARD_H = 380;
+const CARD_W = 350;
+const CARD_H = 440;
 const SCALE = 1.35;
 const CARD_GAP = 20;
 const DURATION = 25;
@@ -17,7 +17,7 @@ const InfiniteCarousel = ({ projects }) => {
     const tweenRef = useRef(null);
 
     useEffect(() => {
-        const singleWidth = projects.length * (CARD_H + CARD_GAP);
+        const singleWidth = projects.length * (CARD_W + CARD_GAP);
 
         tweenRef.current = gsap.to(trackRef.current, {
             x: -singleWidth,
