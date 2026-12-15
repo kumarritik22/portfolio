@@ -2,8 +2,8 @@ import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap from "@/libs/gsap.js";
 
-const CARD_W = 200;
-const CARD_H = 280;
+const CARD_W = 300;
+const CARD_H = 380;
 const SCALE = 1.35;
 
 const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
@@ -51,8 +51,8 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
             height: CARD_H,
             width: CARD_W,
             flexShrink: 0,
-            overflow: visible,
-            cursor: pointer,
+            overflow: "visible",
+            cursor: "pointer",
         }}
     >
         {/* Title Panel */}
