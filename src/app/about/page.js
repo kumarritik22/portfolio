@@ -1,3 +1,5 @@
+import TextReveal from "@/components/TextReveal.jsx";
+
 export default function Page() {
     return (
         <div>
