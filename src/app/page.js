@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 export default function Home() {
 
   return (
-    <main className="h-screen w-full bg-[#010101]">
+    <main className="h-screen w-full flex items-center">
       <InfiniteCarousel projects={projects} />
     </main>
   );

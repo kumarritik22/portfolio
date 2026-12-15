@@ -64,7 +64,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 <h3 className="">{project.number}</h3>
             </TextReveal>
 
-            <TextReveal ref={numberRef} trigger="manual" splitBy="words" >
+            <TextReveal ref={titleRef} trigger="manual" splitBy="words" >
                 <h3 className="">{project.Title}</h3>
             </TextReveal>
         </div>
