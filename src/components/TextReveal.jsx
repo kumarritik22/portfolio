@@ -1,3 +1,5 @@
+"use client";
+
 import gsap, { ScrollTrigger, SplitText, useGSAP } from "@/libs/gsap.js";
 import { forwardRef, useRef } from "react";
 
@@ -17,12 +19,60 @@ const TextReveal = forwardRef((
 
         const wrapperRef = useRef(null);
         const splitRef = useRef(null);
+        const tlRef = useRef(null);
 
         useGSAP(() => {
+            splitRef.current = new SplitText(wrapperRef.current, {
+                type: splitBy,
+                lineThreshold: 0.3,
+            });
 
-        }, {
-            scope: wrapperRef
-        });
+            const elements = splitRef.current[splitBy];
+
+            gsap.set(elements, {
+                yPercent: 110
+            });
+
+            tlRef.current = gsap.timeline({
+                paused: true,
+                defaults: { delay }
+            });
+
+            tlRef.current.to(elements, {
+                yPercent: 0,
+                opacity: 1,
+                duration,
+                ease,
+                stagger: {
+                    each: stagger,
+                    from: "start"
+                },
+            });
+
+            if (trigger === "mount") {
+                tlRef.current.play();
+            };
+
+            if (trigger === "scroll") {
+                ScrollTrigger.create({
+                    trigger: wrapperRef.current,
+                    start: scrollStart,
+                    once:"true",
+                    onEnter: () => tlRef.current?.play(),
+                });
+            }
+
+            return () => {
+                tlRef.current?.kill();
+                splitRef.current?.revert();
+            };
+
+        },
+            { 
+                scope: wrapperRef,
+                dependencies: [splitBy, trigger, stagger, duration]
+            }
+        );
 
     return (
         <div

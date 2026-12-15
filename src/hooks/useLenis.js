@@ -20,7 +20,6 @@ export default function useLenis() {
 
     lenis.on("scroll", ScrollTrigger.update);
 
-    // Keep a reference to the same callback for cleanup
     const update = (time) => {
       lenis.raf(time * 1000);
     };
