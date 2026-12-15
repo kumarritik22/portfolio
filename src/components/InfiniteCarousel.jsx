@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
+import gsap from "@/libs/gsap";
 
 const CARD_W = 200;
 const CARD_H = 280;
@@ -9,13 +13,41 @@ const TRACK_H = CARD_H * SCALE;
 
 const InfiniteCarousel = ({ projects }) => {
 
+    const trackRef = useRef(null);
+    const tweenRef = useRef(null);
+
+    useEffect(() => {
+        const singleWidth = projects.length * (CARD_H + CARD_GAP);
+
+        tweenRef.current = gsap.to(trackRef.current, {
+            x: -singleWidth,
+            ease: "none",
+            duration: DURATION,
+            repeat: -1,
+        });
+
+        return () => tweenRef.current?.kill();
+    }, [projects]);
+    
     const doubled = [...projects, ...projects];
 
   return (
-    <div className="overflow-hidden">
-        <div className="track flex items-center">
+    <div
+        style={{ padding: `${TRACK_H * 0.2}px 0 24px` }}
+        className="overflow-hidden"
+    >
+        <div 
+        ref={trackRef} 
+        className="track flex items-center"
+        style={{ gap: `${CARD_GAP}px`, width: "max-content", height: `${TRACK_H}px` }}
+        >
             {doubled.map((project, i) => {
-                <CarouselCard key={i} project={project} />
+                <CarouselCard 
+                    key={i} 
+                    project={project} 
+                    onHoverStart={() => tweenRef.current?.pause()} 
+                    onHoverEnd={() => tweenRef.current?.play()} 
+                />
             })}
         </div>
     </div>
