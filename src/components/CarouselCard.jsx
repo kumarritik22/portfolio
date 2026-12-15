@@ -82,4 +82,4 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
   )
 }
 
-export default CarouselCard
+export default CarouselCard;

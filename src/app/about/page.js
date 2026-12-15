@@ -1,7 +1,9 @@
 export default function Page() {
     return (
         <div>
-            <h1>About Page</h1>
+            <TextReveal>
+                <h1>About Section</h1>
+            </TextReveal>
         </div>
     );
 }
