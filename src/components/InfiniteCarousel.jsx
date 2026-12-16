@@ -40,7 +40,6 @@ const InfiniteCarousel = ({ projects }) => {
             ref={trackRef} 
             className="track flex items-center"
             style={{
-                backgroundColor: "red",
                 gap: `${CARD_GAP}px`, 
                 width: "max-content", 
                 height: `${TRACK_H}px`
