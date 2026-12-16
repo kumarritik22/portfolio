@@ -1,6 +1,19 @@
 import SmoothScroll from "@/components/SmoothScroll.jsx";
 import "./globals.css";
 import "lenis/dist/lenis.css";
+import { Inter, JetBrains_Mono } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Portfolio",
@@ -9,13 +22,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`h-full antialiased`} >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com"></link>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin></link>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet"></link>
-      </head>
-      <body className="min-h-full flex flex-col">
+    <html 
+      lang="en" 
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} 
+    >
+      <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll>
           {children}
         </SmoothScroll>
