@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
 
-const CARD_W = 350;
-const CARD_H = 440;
+const CARD_W = 400;
+const CARD_H = 480;
 const SCALE = 1.35;
 const CARD_GAP = 20;
 const DURATION = 25;

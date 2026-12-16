@@ -2,8 +2,8 @@ import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap from "@/libs/gsap.js";
 
-const CARD_W = 300;
-const CARD_H = 380;
+const CARD_W = 400;
+const CARD_H = 480;
 const SCALE = 1.35;
 
 const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
