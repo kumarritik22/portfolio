@@ -2,6 +2,7 @@ import SmoothScroll from "@/components/SmoothScroll.jsx";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Navbar from "@/components/Navbar.jsx";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} 
     >
       <body className="min-h-full flex flex-col font-sans">
+        <Navbar />
         <SmoothScroll>
           {children}
         </SmoothScroll>
