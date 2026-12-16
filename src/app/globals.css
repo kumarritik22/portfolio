@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+h1, h3, span {
+    font-family: "JetBrains Mono", monospace;
+}
+
+h2, h4, p {
+    font-family: "Inter", sans-serif;
+} 
