@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard";
 import gsap from "@/libs/gsap";
 
-const CARD_W = 400;
-const CARD_H = 480;
+const CARD_W = 200;
+const CARD_H = 260;
 const SCALE = 1.35;
-const CARD_GAP = 20;
-const DURATION = 25;
+const CARD_GAP = 12;
+const DURATION = 10;
 const TRACK_H = CARD_H * SCALE;
 
 const InfiniteCarousel = ({ projects }) => {
@@ -33,13 +33,18 @@ const InfiniteCarousel = ({ projects }) => {
 
   return (
     <div
-        style={{ padding: `${TRACK_H * 1.2}px 0 24px` }}
+        style={{ padding: `${TRACK_H * 0.35}px 0 24px` }}
         className="overflow-hidden"
     >
         <div 
-        ref={trackRef} 
-        className="track flex items-center"
-        style={{ gap: `${CARD_GAP}px`, width: "max-content", height: `${TRACK_H}px` }}
+            ref={trackRef} 
+            className="track flex items-center"
+            style={{
+                backgroundColor: "red",
+                gap: `${CARD_GAP}px`, 
+                width: "max-content", 
+                height: `${TRACK_H}px`
+            }}
         >
             {doubled.map((project, i) => (
                 <CarouselCard 
