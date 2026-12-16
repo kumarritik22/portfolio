@@ -19,7 +19,13 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
         gsap.to(cardRef.current, {
             width: CARD_W * SCALE,
             height: CARD_H * SCALE,
-            duration: 0.45,
+            duration: 0.4,
+            ease: "power3.out"
+        });
+
+        gsap.to(imgRef.current, {
+            scale: 1,
+            duration: 0.42,
             ease: "power3.out"
         });
 
@@ -33,7 +39,13 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
         gsap.to(cardRef.current, {
             width: CARD_W,
             height: CARD_H,
-            duration: 0.24,
+            duration: 0.17,
+            ease: "power3.out"
+        });
+
+        gsap.to(imgRef.current, {
+            scale: 1.6,
+            duration: 0.19,
             ease: "power3.out"
         });
 
@@ -57,15 +69,25 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
     >
         {/* Title Panel */}
         <div
-            style={{ bottom: "calc(100% + 3rem)" }}
-            className="titlePanel absolute left-0 pointer-events-none flex flex-col gap-4"
+            style={{ bottom: "calc(100% + 1.5rem)" }}
+            className="titlePanel absolute left-0 pointer-events-none flex flex-col gap-1"
         >
-            <TextReveal ref={numberRef} trigger="manual" splitBy="chars" >
-                <h3 className="">{project.number}</h3>
+            <TextReveal 
+                ref={numberRef} 
+                trigger="manual" 
+                splitBy="chars"
+                duration="0.25"
+            >
+                <h3 className="text-[0.75rem] text-[#010101]">{project.number}</h3>
             </TextReveal>
 
-            <TextReveal ref={titleRef} trigger="manual" splitBy="words" >
-                <h3 className="">{project.title}</h3>
+            <TextReveal 
+                ref={titleRef} 
+                trigger="manual" 
+                splitBy="words"
+                duration="0.25" 
+            >
+                <h3 className="text-[0.75rem] text-[#010101]">{project.title}</h3>
             </TextReveal>
         </div>
 
@@ -75,7 +97,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 src={project.coverImage} 
                 alt={project.title}
                 style={{ transformOrigin: "center center", userSelect: "none" }}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover scale-[1.6]"
             />
         </div>
     </div>

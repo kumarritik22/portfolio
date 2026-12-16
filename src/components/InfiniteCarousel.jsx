@@ -8,7 +8,7 @@ const CARD_W = 200;
 const CARD_H = 260;
 const SCALE = 1.35;
 const CARD_GAP = 12;
-const DURATION = 10;
+const DURATION = 15;
 const TRACK_H = CARD_H * SCALE;
 
 const InfiniteCarousel = ({ projects }) => {
@@ -33,7 +33,7 @@ const InfiniteCarousel = ({ projects }) => {
 
   return (
     <div
-        style={{ padding: `${TRACK_H * 0.35}px 0 24px` }}
+        style={{ padding: `${TRACK_H * 0.5}px 0 24px` }}
         className="overflow-hidden"
     >
         <div 
