@@ -26,7 +26,9 @@ const createStrips = () => {
         overlay.appendChild(strip);
     };
 
-    
+    document.body.appendChild(overlay);
+
+    return overlay;
 };
 
 
