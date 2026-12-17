@@ -1,11 +1,16 @@
-import TextReveal from "@/components/TextReveal.jsx";
+import ProjectPage from "@/components/ProjectPage.jsx";
+import { projects } from "@/data/projects.js";
 
-export default function Page() {
+export default async function Page({ params }) {
+
+    const { slug } = await params;
+
+    const index = projects.findIndex((p) => p.slug === slug);
+    const project = projects[index];
+
     return (
-        <div>
-            <TextReveal>
-                <h1>Project Section</h1>
-            </TextReveal>
-        </div>
+        <>
+            <ProjectPage project={project} />
+        </>
     );
 }
