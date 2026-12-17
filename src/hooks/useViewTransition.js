@@ -1,5 +1,6 @@
 import gsap from "@/libs/gsap";
 import { useRouter } from "next/router";
+import { useCallback } from "react";
 
 STRIP_COUNT = 7;
 
@@ -32,25 +33,33 @@ const createStrips = () => {
     return overlay;
 };
 
-
-
 const useViewTransition = () => {
-
     const router = useRouter();
 
-    const overlay = createStrips();
+    const navigateTo = useCallback(() => {
+        const overlay = createStrips();
 
-    const strips = Array.from(overlay.children);
+        const strips = Array.from(overlay.children);
 
-    gsap.to(strips, {
-        scaleY: 1,
-        duration: 0.58,
-        ease: "power3.inOut",
-        stagger: 0.06,
-        onComplete: () => {
-            router.push();
-        }
-    });
+        gsap.to(strips, {
+            scaleY: 1,
+            duration: 0.58,
+            ease: "power3.inOut",
+            stagger: 0.06,
+            onComplete: () => {
+                router.push();
+
+                gsap.to(strips, {
+                    scaleY: 0,
+                    duration: 0.7,
+                    ease: "power3.inOut",
+                    delay: 0.12,
+                    stagger: 0.05,
+                    transformOrigin: "top",
+                });
+            },
+        });
+    }, [router]);
 
   return (
     <></>
