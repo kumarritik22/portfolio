@@ -15,6 +15,13 @@ const ProjectPage = ({ project }) => {
                         <img className="h-full w-full object-cover" src={project.coverImage} />
                     </div>
                 </div>
+                <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
+                    <div className="title">
+                        <TextReveal splitBy="chars">
+                            <h1 className="text-[2.5rem]">{project.title}</h1>
+                        </TextReveal>
+                    </div>
+                </div>
             </section>
         </main>
     </>
