@@ -29,6 +29,11 @@ const ProjectPage = ({ project }) => {
                             <h1 className="text-[1rem]">{project.year}</h1>
                         </TextReveal>
                     </div>
+                    <div className="description mt-6 w-[65%] text-balance ">
+                        <TextReveal splitBy="lines">
+                            <p className="text-[0.85rem] leading-[1.2]">{project.description}</p>
+                        </TextReveal>
+                    </div>
                 </div>
             </section>
         </main>
