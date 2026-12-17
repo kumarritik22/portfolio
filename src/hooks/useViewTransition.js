@@ -1,4 +1,5 @@
 import gsap from "@/libs/gsap";
+import { useRouter } from "next/router";
 
 STRIP_COUNT = 7;
 
@@ -34,9 +35,16 @@ const createStrips = () => {
 
 
 const useViewTransition = () => {
+
+    const router = useRouter();
+
+    const overlay = createStrips();
+
+    const strips = Array.from(overlay.children);
+
   return (
     <></>
   )
-}
+};
 
 export default useViewTransition;
