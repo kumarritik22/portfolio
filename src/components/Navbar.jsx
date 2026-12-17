@@ -1,5 +1,5 @@
 import React from 'react'
-import TextReveal from './TextReveal'
+import TextReveal from './TextReveal.jsx'
 
 const Navbar = () => {
   return (
@@ -24,4 +24,4 @@ const Navbar = () => {
   )
 }
 
-export default Navbar
+export default Navbar;
