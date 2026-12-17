@@ -18,7 +18,15 @@ const ProjectPage = ({ project }) => {
                 <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
                     <div className="title">
                         <TextReveal splitBy="chars">
-                            <h1 className="text-[2.5rem]">{project.title}</h1>
+                            <h1 className="text-[2.5rem] leading-[1.1]">{project.title}</h1>
+                        </TextReveal>
+                    </div>
+                    <div className="subtitle flex gap-6">
+                        <TextReveal splitBy="words">
+                            <h1 className="text-[1rem]">{project.subtitle}</h1>
+                        </TextReveal>
+                        <TextReveal splitBy="chars">
+                            <h1 className="text-[1rem]">{project.year}</h1>
                         </TextReveal>
                     </div>
                 </div>
