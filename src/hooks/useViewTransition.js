@@ -33,7 +33,14 @@ const createStrips = () => {
     return overlay;
 };
 
+const removeOverlay = () => {
+    const el = document.getElementById("page-transition-overlay");
+    if (el) el.remove();
+};
+
 const useViewTransition = () => {
+    removeOverlay();
+
     const router = useRouter();
 
     const navigateTo = useCallback(() => {
@@ -56,14 +63,13 @@ const useViewTransition = () => {
                     delay: 0.12,
                     stagger: 0.05,
                     transformOrigin: "top",
+                    onComplete: removeOverlay,
                 });
             },
         });
     }, [router]);
 
-  return (
-    <></>
-  )
+  return { navigateTo };
 };
 
 export default useViewTransition;
