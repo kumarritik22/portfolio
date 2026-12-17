@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap from "@/libs/gsap.js";
+import useViewTransition from "@/hooks/useViewTransition.js";
+
 
 const CARD_W = 200;
 const CARD_H = 260;
@@ -53,10 +55,17 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
         titleRef.current?.reverse();
     };
 
+    const { navigateTo } = useViewTransition();
+
+    const handleClick = () => {
+        navigateTo(`/project/${project.slug}`);
+    };
+
   return (
     <div
         ref={cardRef}
         className="relative"
+        onClick={handleClick}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
         style={{

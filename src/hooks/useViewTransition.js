@@ -1,8 +1,8 @@
 import gsap from "@/libs/gsap";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
-STRIP_COUNT = 7;
+const STRIP_COUNT = 7;
 
 const createStrips = () => {
     const overlay = document.createElement("div");
@@ -54,7 +54,7 @@ const useViewTransition = () => {
             ease: "power3.inOut",
             stagger: 0.06,
             onComplete: () => {
-                router.push();
+                router.push(href);
 
                 gsap.to(strips, {
                     scaleY: 0,
