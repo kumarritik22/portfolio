@@ -1,8 +1,10 @@
+"use client";
+
 import gsap from "@/libs/gsap";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
-const STRIP_COUNT = 7;
+const STRIP_COUNT = 12;
 
 const createStrips = () => {
     const overlay = document.createElement("div");
@@ -43,7 +45,7 @@ const useViewTransition = () => {
 
     const router = useRouter();
 
-    const navigateTo = useCallback(() => {
+    const navigateTo = useCallback((href) => {
         const overlay = createStrips();
 
         const strips = Array.from(overlay.children);
@@ -52,7 +54,10 @@ const useViewTransition = () => {
             scaleY: 1,
             duration: 0.58,
             ease: "power3.inOut",
-            stagger: 0.06,
+            stagger: {
+                each: 0.06,
+                from: "random"
+            },
             onComplete: () => {
                 router.push(href);
 
@@ -61,7 +66,10 @@ const useViewTransition = () => {
                     duration: 0.7,
                     ease: "power3.inOut",
                     delay: 0.12,
-                    stagger: 0.05,
+                    stagger: {
+                        each: 0.06,
+                        from: "random"
+                    },
                     transformOrigin: "top",
                     onComplete: removeOverlay,
                 });
