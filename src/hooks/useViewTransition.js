@@ -42,6 +42,16 @@ const useViewTransition = () => {
 
     const strips = Array.from(overlay.children);
 
+    gsap.to(strips, {
+        scaleY: 1,
+        duration: 0.58,
+        ease: "power3.inOut",
+        stagger: 0.06,
+        onComplete: () => {
+            router.push();
+        }
+    });
+
   return (
     <></>
   )
