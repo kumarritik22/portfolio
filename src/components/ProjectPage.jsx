@@ -9,12 +9,29 @@ const ProjectPage = ({ project }) => {
     const imageRef = useRef(null);
 
     useGSAP(() => {
+        const sections = gsap.utils.toArray("section");
+
         gsap.to(imageRef.current, {
             clipPath: "inset(0 0 0% 0)",
             scale: 1,
             duration: 1.6,
             ease: "expo.out",
             delay: 0.7
+        });
+
+        sections.forEach((section, idx) => {
+            const container = section.children[0];
+
+            gsap.to(container, {
+                rotate: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top bottom",
+                    end: "top 20%",
+                    scrub: true,
+                },
+            });
         });
     }, { scope: containerRef });
 
