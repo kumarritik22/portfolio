@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap.js";
-import next from "next";
 import useViewTransition from "@/hooks/useViewTransition.js";
 
 const ProjectPage = ({ project, nextProject }) => {
