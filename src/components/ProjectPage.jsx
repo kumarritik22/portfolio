@@ -10,11 +10,11 @@ const ProjectPage = ({ project }) => {
 
     useGSAP(() => {
         gsap.to(imageRef.current, {
-            clipPath: "inset(0% 0 0 0)",
+            clipPath: "inset(0 0 0% 0)",
             scale: 1,
-            duration: 1.4,
+            duration: 1.6,
             ease: "expo.out",
-            delay: 0.8
+            delay: 0.7
         });
     }, { scope: containerRef });
 
@@ -31,9 +31,9 @@ const ProjectPage = ({ project }) => {
                     <div className="imageDiv h-full w-full overflow-hidden">
                         <img
                             ref={imageRef}
-                            className="h-full w-full object-cover scale-[1.4]" 
+                            className="h-full w-full object-cover scale-[1.7]" 
                             src={project.coverImage}
-                            style={{ clipPath: "inset(100% 0 0 0)" }}
+                            style={{ clipPath: "inset(0 0 100% 0)" }}
                         />
                     </div>
                 </div>
