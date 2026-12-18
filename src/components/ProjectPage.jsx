@@ -96,6 +96,7 @@ const ProjectPage = ({ project }) => {
                     </section>
                 )
             })}
+            <footer className="h-screen w-full bg-amber-600"></footer>
         </main>
     </>
   )
