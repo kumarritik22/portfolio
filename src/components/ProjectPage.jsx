@@ -104,8 +104,8 @@ const ProjectPage = ({ project, nextProject }) => {
                     </section>
                 )
             })}
-            <footer className="h-screen w-full bg-amber-600">
-                <h1>Next Project</h1>
+            <footer className="h-screen w-full flex items-center justify-center gap-4">
+                <h1>Next Project - </h1>
                 <h1 onClick={handleClick}>{nextProject.title}</h1>
             </footer>
         </main>
