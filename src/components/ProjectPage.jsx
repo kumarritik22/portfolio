@@ -21,43 +21,54 @@ const ProjectPage = ({ project }) => {
   return (
     <>
         <main ref={containerRef}>
-            <section className="h-screen w-full flex pt-18 pb-8 px-7">
-                <div className="firstSegment h-full w-[10%]">
-                    <TextReveal>
-                        <h3 className="text-[1rem]">{project.number}</h3>
-                    </TextReveal>
-                </div>
-                <div className="secondSegment h-[88%] w-[28%]">
-                    <div className="imageDiv h-full w-full overflow-hidden">
-                        <img
-                            ref={imageRef}
-                            className="h-full w-full object-cover scale-[1.7]" 
-                            src={project.coverImage}
-                            style={{ clipPath: "inset(0 0 100% 0)" }}
-                        />
-                    </div>
-                </div>
-                <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
-                    <div className="title">
-                        <TextReveal delay="0.8" ease="power4.out" splitBy="chars">
-                            <h1 className="text-[2.5rem] leading-[1.1]">{project.title}</h1>
+            <section className="h-screen w-full">
+                <div className="sectionContainer h-full w-full flex pt-18 pb-8 px-7">
+                    <div className="firstSegment h-full w-[10%]">
+                        <TextReveal>
+                            <h3 className="text-[1rem]">{project.number}</h3>
                         </TextReveal>
                     </div>
-                    <div className="subtitle flex gap-6">
-                        <TextReveal delay="0.85" splitBy="words">
-                            <h1 className="text-[1rem]">{project.subtitle}</h1>
-                        </TextReveal>
-                        <TextReveal delay="0.85" splitBy="chars">
-                            <h1 className="text-[1rem]">{project.year}</h1>
-                        </TextReveal>
+                    <div className="secondSegment h-[88%] w-[28%]">
+                        <div className="imageDiv h-full w-full overflow-hidden">
+                            <img
+                                ref={imageRef}
+                                className="h-full w-full object-cover scale-[1.7]" 
+                                src={project.coverImage}
+                                style={{ clipPath: "inset(0 0 100% 0)" }}
+                            />
+                        </div>
                     </div>
-                    <div className="description mt-6 w-[65%] text-balance ">
-                        <TextReveal delay="0.85" splitBy="lines">
-                            <p className="text-[0.85rem] leading-[1.2]">{project.description}</p>
-                        </TextReveal>
+                    <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
+                        <div className="title">
+                            <TextReveal delay="0.8" ease="power4.out" splitBy="chars">
+                                <h1 className="text-[2.5rem] leading-[1.1]">{project.title}</h1>
+                            </TextReveal>
+                        </div>
+                        <div className="subtitle flex gap-6">
+                            <TextReveal delay="0.85" splitBy="words">
+                                <h1 className="text-[1rem]">{project.subtitle}</h1>
+                            </TextReveal>
+                            <TextReveal delay="0.85" splitBy="chars">
+                                <h1 className="text-[1rem]">{project.year}</h1>
+                            </TextReveal>
+                        </div>
+                        <div className="description mt-6 w-[65%] text-balance ">
+                            <TextReveal delay="0.85" splitBy="lines">
+                                <p className="text-[0.85rem] leading-[1.2]">{project.description}</p>
+                            </TextReveal>
+                        </div>
                     </div>
                 </div>
             </section>
+            {project.gallery.map((elem, idx) => {
+                return (
+                    <section key={idx} className="h-screen w-full bg-red-600">
+                        <div style={{ transformOrigin: "bottom left" }} className="sectionContainer h-full w-full rotate-30">
+                            <img className="h-full w-full object-cover" src={elem} />
+                        </div>
+                    </section>
+                )
+            })}
         </main>
     </>
   )
