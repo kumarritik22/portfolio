@@ -3,8 +3,10 @@
 import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap.js";
+import next from "next";
+import useViewTransition from "@/hooks/useViewTransition.js";
 
-const ProjectPage = ({ project }) => {
+const ProjectPage = ({ project, nextProject }) => {
     const containerRef = useRef(null);
     const imageRef = useRef(null);
 
@@ -44,6 +46,12 @@ const ProjectPage = ({ project }) => {
             });
         });
     }, { scope: containerRef });
+
+    const { navigateTo } = useViewTransition();
+
+    const handleClick = () => {
+        navigateTo(`/project/${nextProject.slug}`);
+    };
 
   return (
     <>
@@ -96,7 +104,10 @@ const ProjectPage = ({ project }) => {
                     </section>
                 )
             })}
-            <footer className="h-screen w-full bg-amber-600"></footer>
+            <footer className="h-screen w-full bg-amber-600">
+                <h1>Next Project</h1>
+                <h1 onClick={handleClick}>{nextProject.title}</h1>
+            </footer>
         </main>
     </>
   )
