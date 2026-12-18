@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
-import gsap, { useGSAP } from "@/libs/gsap.js";
+import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap.js";
 
 const ProjectPage = ({ project }) => {
     const containerRef = useRef(null);
@@ -31,6 +31,16 @@ const ProjectPage = ({ project }) => {
                     end: "top 20%",
                     scrub: true,
                 },
+            });
+
+            if (idx === sections.length - 1) return;
+
+            ScrollTrigger.create({
+                trigger: section,
+                start: "bottom bottom",
+                end: "bottom top",
+                pin: true,
+                pinSpacing: false,
             });
         });
     }, { scope: containerRef });
@@ -79,7 +89,7 @@ const ProjectPage = ({ project }) => {
             </section>
             {project.gallery.map((elem, idx) => {
                 return (
-                    <section key={idx} className="h-screen w-full bg-red-600">
+                    <section key={idx} className="h-screen w-full">
                         <div style={{ transformOrigin: "bottom left" }} className="sectionContainer h-full w-full rotate-30">
                             <img className="h-full w-full object-cover" src={elem} />
                         </div>
