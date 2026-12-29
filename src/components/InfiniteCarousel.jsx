@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard.jsx";
-import gsap from "@/libs/gsap";
+import gsap from "@/libs/gsap.js";
 
 export const CARD_W = 200;
 export const CARD_H = 260;
@@ -29,7 +29,7 @@ const InfiniteCarousel = ({ projects }) => {
         return () => tweenRef.current?.kill();
     }, [projects]);
     
-    const doubled = [...projects, ...projects];
+    const tripled = [...projects, ...projects, ...projects];
 
   return (
     <div
@@ -41,16 +41,16 @@ const InfiniteCarousel = ({ projects }) => {
             className="track flex items-center"
             style={{
                 gap: `${CARD_GAP}px`, 
-                width: "max-content", 
+                width: "max-content",
                 height: `${TRACK_H}px`
             }}
         >
-            {doubled.map((project, i) => (
+            {tripled.map((project, i) => (
                 <CarouselCard 
-                    key={i}
+                    key={`${project.slug}-${i}`}
                     project={project}
-                    onHoverStart={() => tweenRef.current?.pause()} 
-                    onHoverEnd={() => tweenRef.current?.play()} 
+                    onHoverStart={() => tweenRef.current?.pause()}
+                    onHoverEnd={() => tweenRef.current?.play()}
                 />
             ))}
         </div>
