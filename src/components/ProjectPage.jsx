@@ -44,7 +44,7 @@ const ProjectPage = ({ project, nextProject }) => {
                 pinSpacing: false,
             });
         });
-    }, { scope: containerRef });
+    }, { scope: containerRef, dependencies: [project.slug] });
 
     const { navigateTo } = useViewTransition();
 
@@ -69,25 +69,26 @@ const ProjectPage = ({ project, nextProject }) => {
                                 className="h-full w-full object-cover scale-[1.7]" 
                                 src={project.coverImage}
                                 style={{ clipPath: "inset(0 0 100% 0)" }}
+                                alt={project.title}
                             />
                         </div>
                     </div>
                     <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
                         <div className="title">
-                            <TextReveal delay="0.8" ease="power4.out" splitBy="chars">
+                            <TextReveal delay={0.8} ease="power4.out" splitBy="chars">
                                 <h1 className="text-[2.5rem] leading-[1.1]">{project.title}</h1>
                             </TextReveal>
                         </div>
                         <div className="subtitle flex gap-6">
-                            <TextReveal delay="0.85" splitBy="words">
+                            <TextReveal delay={0.85} splitBy="words">
                                 <h3 className="text-[1rem]">{project.subtitle}</h3>
                             </TextReveal>
-                            <TextReveal delay="0.85" splitBy="chars">
+                            <TextReveal delay={0.85} splitBy="chars">
                                 <span className="text-[1rem]">{project.year}</span>
                             </TextReveal>
                         </div>
                         <div className="description mt-6 w-[65%] text-balance ">
-                            <TextReveal delay="0.85" splitBy="lines">
+                            <TextReveal delay={0.85} splitBy="lines">
                                 <p className="text-[0.85rem] leading-[1.2]">{project.description}</p>
                             </TextReveal>
                         </div>
@@ -97,8 +98,14 @@ const ProjectPage = ({ project, nextProject }) => {
             {project.gallery.map((elem, idx) => {
                 return (
                     <section key={idx} className="h-screen w-full overflow-hidden">
-                        <div style={{ transformOrigin: "bottom left" }} className="sectionContainer h-full w-full rotate-30">
-                            <img className="h-full w-full object-cover" src={elem} />
+                        <div 
+                            style={{ transformOrigin: "bottom left" }} className="sectionContainer h-full w-full rotate-30"
+                        >
+                            <img 
+                                className="h-full w-full object-cover" 
+                                src={elem}
+                                alt={`${project.title} gallery image ${idx + 1}`}
+                            />
                         </div>
                     </section>
                 )
