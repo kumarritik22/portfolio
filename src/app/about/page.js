@@ -2,9 +2,9 @@ import TextReveal from "@/components/TextReveal.jsx";
 
 export default function Page() {
     return (
-        <div>
+        <div className="flex items-center justify-center">
             <TextReveal>
-                <h1>About Section</h1>
+                <h1>About Page</h1>
             </TextReveal>
         </div>
     );
