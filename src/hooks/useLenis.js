@@ -6,6 +6,9 @@ import gsap, { ScrollTrigger } from "@/libs/gsap.js";
 import { usePathname } from "next/navigation";
 
 export default function useLenis() {
+  const lenisRef = useRef(null);
+  const pathname = usePathname();
+
   useEffect(() => {
     const lenis = new Lenis({
       autoRaf: false,
@@ -16,15 +19,7 @@ export default function useLenis() {
       infinite: false,
     });
 
-    const lenisRef = useRef(null);
-
-    const pathname = usePathname();
-
-    useEffect(() => {
-      lenisRef.current?.scrollTo(0, { immediate: true });
-      ScrollTrigger.refresh();
-    }, [pathname]);
-
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
     const update = (time) => {
@@ -37,6 +32,12 @@ export default function useLenis() {
     return () => {
       gsap.ticker.remove(update);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
-}
+
+  useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true });
+    ScrollTrigger.refresh();
+  }, [pathname]);
+};
