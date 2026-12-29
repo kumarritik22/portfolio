@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap, { ScrollTrigger } from "@/libs/gsap.js";
+import { usePathname } from "next/navigation";
 
 export default function useLenis() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     const lenis = new Lenis({
       autoRaf: false,
       duration: 1.2,
@@ -17,6 +15,15 @@ export default function useLenis() {
       touchMultiplier: 2,
       infinite: false,
     });
+
+    const lenisRef = useRef(null);
+
+    const pathname = usePathname();
+
+    useEffect(() => {
+      lenisRef.current?.scrollTo(0, { immediate: true });
+      ScrollTrigger.refresh();
+    }, [pathname]);
 
     lenis.on("scroll", ScrollTrigger.update);
 
