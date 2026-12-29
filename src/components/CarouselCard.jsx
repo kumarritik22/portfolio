@@ -2,11 +2,9 @@ import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap from "@/libs/gsap.js";
 import useViewTransition from "@/hooks/useViewTransition.js";
-
-
-const CARD_W = 200;
-const CARD_H = 260;
-const SCALE = 1.35;
+import { CARD_W } from "./InfiniteCarousel.jsx";
+import { CARD_H } from "./InfiniteCarousel.jsx";
+import { SCALE } from "./InfiniteCarousel.jsx";
 
 const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
 

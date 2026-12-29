@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import CarouselCard from "./CarouselCard";
+import CarouselCard from "./CarouselCard.jsx";
 import gsap from "@/libs/gsap";
 
-const CARD_W = 200;
-const CARD_H = 260;
-const SCALE = 1.35;
+export const CARD_W = 200;
+export const CARD_H = 260;
+export const SCALE = 1.35;
 const CARD_GAP = 12;
 const DURATION = 15;
 const TRACK_H = CARD_H * SCALE;
@@ -47,8 +47,8 @@ const InfiniteCarousel = ({ projects }) => {
         >
             {doubled.map((project, i) => (
                 <CarouselCard 
-                    key={i} 
-                    project={project} 
+                    key={i}
+                    project={project}
                     onHoverStart={() => tweenRef.current?.pause()} 
                     onHoverEnd={() => tweenRef.current?.play()} 
                 />
