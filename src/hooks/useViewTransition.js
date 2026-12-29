@@ -40,24 +40,25 @@ const removeOverlay = () => {
     if (el) el.remove();
 };
 
-const useViewTransition = () => {
-    removeOverlay();
+let isTransitioning = false;
 
+const useViewTransition = () => {
     const router = useRouter();
 
     const navigateTo = useCallback((href) => {
-        const overlay = createStrips();
+        if (isTransitioning) return;
+        isTransitioning = true;
 
+        removeOverlay();
+        const overlay = createStrips();
+        overlay.style.pointerEvents = "auto";
         const strips = Array.from(overlay.children);
 
         gsap.to(strips, {
             scaleY: 1,
             duration: 0.58,
             ease: "power3.inOut",
-            stagger: {
-                each: 0.06,
-                from: "random"
-            },
+            stagger: { each: 0.06, from: "random" },
             onComplete: () => {
                 router.push(href);
 
@@ -66,12 +67,12 @@ const useViewTransition = () => {
                     duration: 0.7,
                     ease: "power3.inOut",
                     delay: 0.12,
-                    stagger: {
-                        each: 0.06,
-                        from: "random"
-                    },
+                    stagger: { each: 0.06, from: "random" },
                     transformOrigin: "top",
-                    onComplete: removeOverlay,
+                    onComplete: () => {
+                        removeOverlay();
+                        isTransitioning = false;
+                    },
                 });
             },
         });
