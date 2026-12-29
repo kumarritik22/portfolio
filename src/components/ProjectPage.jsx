@@ -80,10 +80,10 @@ const ProjectPage = ({ project, nextProject }) => {
                         </div>
                         <div className="subtitle flex gap-6">
                             <TextReveal delay="0.85" splitBy="words">
-                                <h1 className="text-[1rem]">{project.subtitle}</h1>
+                                <h2 className="text-[1rem]">{project.subtitle}</h2>
                             </TextReveal>
                             <TextReveal delay="0.85" splitBy="chars">
-                                <h1 className="text-[1rem]">{project.year}</h1>
+                                <span className="text-[1rem]">{project.year}</span>
                             </TextReveal>
                         </div>
                         <div className="description mt-6 w-[65%] text-balance ">
@@ -96,20 +96,26 @@ const ProjectPage = ({ project, nextProject }) => {
             </section>
             {project.gallery.map((elem, idx) => {
                 return (
-                    <section key={idx} className="h-screen w-full">
+                    <section key={idx} className="h-screen w-full overflow-hidden">
                         <div style={{ transformOrigin: "bottom left" }} className="sectionContainer h-full w-full rotate-30">
                             <img className="h-full w-full object-cover" src={elem} />
                         </div>
                     </section>
                 )
             })}
-            <footer className="h-screen w-full flex items-center justify-center gap-4">
-                <h1>Next Project - </h1>
-                <h1 onClick={handleClick}>{nextProject.title}</h1>
+            <footer className="relative z-10 bg-white h-screen w-full flex items-center justify-center gap-4">
+                <span>Next Project -</span>
+                <button 
+                    type="button"
+                    onClick={handleClick}
+                    className="cursor-pointer font-mono text-[1.5rem] hover:underline"
+                >
+                    {nextProject.title}
+                </button>
             </footer>
         </main>
     </>
   )
-}
+};
 
 export default ProjectPage;
