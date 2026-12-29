@@ -80,7 +80,7 @@ const ProjectPage = ({ project, nextProject }) => {
                         </div>
                         <div className="subtitle flex gap-6">
                             <TextReveal delay="0.85" splitBy="words">
-                                <h2 className="text-[1rem]">{project.subtitle}</h2>
+                                <h3 className="text-[1rem]">{project.subtitle}</h3>
                             </TextReveal>
                             <TextReveal delay="0.85" splitBy="chars">
                                 <span className="text-[1rem]">{project.year}</span>
