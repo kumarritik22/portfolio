@@ -2,9 +2,7 @@ import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap from "@/libs/gsap.js";
 import useViewTransition from "@/hooks/useViewTransition.js";
-import { CARD_W } from "./InfiniteCarousel.jsx";
-import { CARD_H } from "./InfiniteCarousel.jsx";
-import { SCALE } from "./InfiniteCarousel.jsx";
+import { CARD_W, CARD_H, SCALE } from "./InfiniteCarousel.jsx";
 
 const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
 
@@ -83,7 +81,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 ref={numberRef} 
                 trigger="manual" 
                 splitBy="chars"
-                duration="0.25"
+                duration={0.25}
             >
                 <h3 className="text-[0.75rem] text-[#010101]">{project.number}</h3>
             </TextReveal>
@@ -92,7 +90,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 ref={titleRef} 
                 trigger="manual" 
                 splitBy="words"
-                duration="0.25" 
+                duration={0.25} 
             >
                 <h3 className="text-[0.75rem] text-[#010101]">{project.title}</h3>
             </TextReveal>
