@@ -55,11 +55,11 @@ const ProjectPage = ({ project, nextProject }) => {
   return (
     <>
         <main ref={containerRef} className="overflow-x-clip" >
-            <section className="h-screen w-full overflow-hidden bg-white">
+            <section className="h-screen w-full overflow-hidden bg-background">
                 <div className="sectionContainer h-full w-full flex pt-18 pb-8 px-7">
                     <div className="firstSegment h-full w-[10%]">
                         <TextReveal>
-                            <h3 className="text-[1rem]">{project.number}</h3>
+                            <h3 className="font-mono text-[0.8rem] tracking-[0.08em] text-muted">{project.number}</h3>
                         </TextReveal>
                     </div>
                     <div className="secondSegment h-[88%] w-[28%]">
@@ -76,20 +76,22 @@ const ProjectPage = ({ project, nextProject }) => {
                     <div className="thirdSegment h-[85%] w-[60%] pl-16 flex flex-col justify-end">
                         <div className="title">
                             <TextReveal delay={0.8} ease="power4.out" splitBy="chars">
-                                <h1 className="text-[2.5rem] leading-[1.1]">{project.title}</h1>
+                                <h1 className="font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[0.98] tracking-[-0.02em] text-foreground">
+                                    {project.title}
+                                </h1>
                             </TextReveal>
                         </div>
                         <div className="subtitle flex gap-6">
                             <TextReveal delay={0.85} splitBy="words">
-                                <h3 className="text-[1rem]">{project.subtitle}</h3>
+                                <h3 className="font-sans text-[0.95rem] text-muted">{project.subtitle}</h3>
                             </TextReveal>
                             <TextReveal delay={0.85} splitBy="chars">
-                                <span className="text-[1rem]">{project.year}</span>
+                                <span className="font-mono text-[0.8rem] tracking-[0.08em] text-muted">{project.year}</span>
                             </TextReveal>
                         </div>
                         <div className="description mt-6 w-[65%] text-balance ">
                             <TextReveal delay={0.85} splitBy="lines">
-                                <p className="text-[0.85rem] leading-[1.2]">{project.description}</p>
+                                <p className="font-sans text-[0.9rem] leading-[1.6] text-foreground/85">{project.description}</p>
                             </TextReveal>
                         </div>
                     </div>
@@ -110,12 +112,14 @@ const ProjectPage = ({ project, nextProject }) => {
                     </section>
                 )
             })}
-            <footer className="relative z-10 bg-white h-screen w-full flex items-center justify-center gap-4">
-                <span>Next Project -</span>
-                <button 
+            <footer className="relative z-10 bg-background h-screen w-full flex flex-col items-center justify-center gap-3">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
+                    Next Project
+                </span>
+                <button
                     type="button"
                     onClick={handleClick}
-                    className="cursor-pointer font-mono text-[1.5rem] hover:underline"
+                    className="cursor-pointer font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-none text-foreground hover:text-accent hover:italic transition-colors"
                 >
                     {nextProject.title}
                 </button>
