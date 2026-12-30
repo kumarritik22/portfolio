@@ -20,6 +20,8 @@ const HomeShowcase = ({ projects }) => {
         navigateTo(href);
     };
 
+    const projectCount = String(projects.length).padStart(2, "0");
+
   return (
     <div>
       
