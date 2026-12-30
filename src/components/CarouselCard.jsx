@@ -83,7 +83,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 splitBy="chars"
                 duration={0.25}
             >
-                <h3 className="text-[0.75rem] text-[#010101]">{project.number}</h3>
+                <h3 className="font-mono text-[0.7rem] tracking-[0.08em] text-muted">{project.number}</h3>
             </TextReveal>
 
             <TextReveal 
@@ -92,7 +92,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
                 splitBy="words"
                 duration={0.25} 
             >
-                <h3 className="text-[0.75rem] text-[#010101]">{project.title}</h3>
+                <h3 className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-foreground">{project.title}</h3>
             </TextReveal>
         </div>
 
