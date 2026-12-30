@@ -32,7 +32,7 @@ const Navbar = () => {
         className="leftNameSide"
       >
         <TextReveal>
-          <span className="block text-[1.2rem]">RITIK KUMAR</span>
+          <span className="block text-[0.9rem] tracking-[0.08em]">RITIK KUMAR</span>
         </TextReveal>
       </Link>
 
@@ -49,7 +49,7 @@ const Navbar = () => {
               className={isActive ? "underline underline-offset-4" : "hover:underline underline-offset-4"}
             >
               <TextReveal>
-                <span className="block text-[1rem]">{label}</span>
+                <span className="block text-[0.75rem] uppercase tracking-[0.1em]">{label}</span>
               </TextReveal>
             </Link>
           );
