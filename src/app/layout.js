@@ -25,9 +25,9 @@ export default function RootLayout({ children }) {
   return (
     <html 
       lang="en" 
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} 
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased bg-white`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans bg-white text-[#0a0a0a]">
         <Navbar />
         <SmoothScroll>
           {children}
