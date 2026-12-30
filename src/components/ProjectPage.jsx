@@ -54,8 +54,8 @@ const ProjectPage = ({ project, nextProject }) => {
 
   return (
     <>
-        <main ref={containerRef}>
-            <section className="h-screen w-full">
+        <main ref={containerRef} className="overflow-x-clip" >
+            <section className="h-screen w-full overflow-hidden bg-white">
                 <div className="sectionContainer h-full w-full flex pt-18 pb-8 px-7">
                     <div className="firstSegment h-full w-[10%]">
                         <TextReveal>
