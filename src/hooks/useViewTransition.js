@@ -22,7 +22,7 @@ const createStrips = () => {
         strip.style.cssText = `
             flex: 1;
             height: 100%;
-            background-color: #151517;
+            background-color: #0A0A0A;
             transform: scaleY(0);
             transform-origin: bottom;
         `;
