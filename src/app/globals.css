@@ -17,7 +17,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
 
-  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-inter-tight), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
@@ -29,6 +29,6 @@
   }
 
   h1, h2 {
-    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-family: var(--font-inter-tight), sans-serif;
   }
 }

@@ -1,7 +1,7 @@
 import SmoothScroll from "@/components/SmoothScroll.jsx";
 import "./globals.css";
 import "lenis/dist/lenis.css";
-import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Inter, JetBrains_Mono, Inter_Tight } from "next/font/google";
 import Navbar from "@/components/Navbar.jsx";
 
 const inter = Inter({
@@ -16,11 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -33,7 +31,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} h-full antialiased bg-background`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${interTight.variable} h-full antialiased bg-background`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         <Navbar />
