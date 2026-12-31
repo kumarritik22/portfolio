@@ -6,6 +6,7 @@ import InfiniteCarousel from "./InfiniteCarousel.jsx";
 import ProjectIndex from "./ProjectIndex.jsx";
 import TextReveal from "./TextReveal.jsx";
 import useViewTransition from "@/hooks/useViewTransition.js";
+import { socials } from "@/data/socials.js";
 
 
 const HomeShowcase = ({ projects }) => {
@@ -67,22 +68,17 @@ const HomeShowcase = ({ projects }) => {
       <footer className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{projectCount} Selected Works</span>
-          <a 
-            href="#" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:text-foreground transition-colors"
-          >
-            GitHub ↗
-          </a>
-          <a 
-            href="#" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:text-foreground transition-colors"
-          >
-            LinkedIn ↗
-          </a>
+          {socials.map((social) => (
+            <a 
+              key={social.id}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors"
+            >
+              {social.label} ↗
+            </a>
+          ))}
         </div>
 
         <Link 
