@@ -28,7 +28,7 @@ const HomeShowcase = ({ projects }) => {
           <div className="flex items-center gap-2.5 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
             <TextReveal splitBy="words" delay={0.1}>
-              <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">Full-Stack Developer · Open to Work</span>
+              <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted block">Full-Stack Developer · Open to Work</span>
             </TextReveal>
           </div>
 
@@ -36,6 +36,17 @@ const HomeShowcase = ({ projects }) => {
           <h1 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-foreground max-w-3xl">Building calm, fast web apps — from <em className="italic">interfaces</em> to <em className="italic">APIs</em>.</h1>
         </TextReveal>
       </section>
+
+      <div className="px-7 py-3 border-y border-border flex items-center justify-between gap-4">
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted hidden sm:inline">
+          { view === "gallery" ? "Hover to pause · Click to explore" : "Hover to preview · Click to open" }
+        </span>
+        <div className="flex items-center gap-5 sm:ml-0 ml-auto" role="group" aria-label="Project view mode">
+          <button type="button" aria-pressed={view === "gallery"} onClick={() => { setView("gallery") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "gallery" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}>Gallery</button>
+
+          <button type="button" aria-pressed={view === "index"} onClick={() => { setView("index") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "index" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}>Index</button>
+        </div>
+      </div>
     </main>
   )
 }
