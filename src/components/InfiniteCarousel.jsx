@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import CarouselCard from "./CarouselCard.jsx";
 import gsap from "@/libs/gsap.js";
 
-export const CARD_W = 200;
-export const CARD_H = 260;
-export const SCALE = 1.35;
+export const CARD_W = 150;
+export const CARD_H = 195;
+export const SCALE = 1.25;
 const CARD_GAP = 12;
 const DURATION = 15;
 const TRACK_H = CARD_H * SCALE;
@@ -33,7 +33,7 @@ const InfiniteCarousel = ({ projects }) => {
 
   return (
     <div
-        style={{ padding: "72px 0 24px" }}
+        style={{ padding: "48px 0 8px" }}
         className="overflow-hidden"
     >
         <div 

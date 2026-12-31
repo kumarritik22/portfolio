@@ -23,9 +23,9 @@ const HomeShowcase = ({ projects }) => {
     const projectCount = String(projects.length).padStart(2, "0");
 
   return (
-    <main className="min-h-screen w-full flex flex-col bg-background pt-20 justify-between">
-      <section className="px-7 mb-6">
-          <div className="flex items-center gap-2.5 mb-4">
+    <main className="min-h-screen w-full flex flex-col bg-background pt-18 justify-between">
+      <section className="px-7 mb-4">
+          <div className="flex items-center gap-2.5 mb-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
             <TextReveal splitBy="words" delay={0.1}>
               <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted block">Full-Stack Developer · Open to Work</span>
@@ -33,11 +33,11 @@ const HomeShowcase = ({ projects }) => {
           </div>
 
         <TextReveal splitBy="words" delay={0.1}>
-          <h1 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-foreground max-w-3xl">Building calm, fast web apps — <br className="hidden sm:block" /> from <em className="italic">interfaces</em> to <em className="italic">APIs</em>.</h1>
+          <h1 className="font-display text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-foreground max-w-3xl">Building calm, fast web apps — <br className="hidden sm:block" /> from <em className="italic">interfaces</em> to <em className="italic">APIs</em>.</h1>
         </TextReveal>
       </section>
 
-      <div className="px-7 py-3 border-y border-border flex items-center justify-between gap-4">
+      <div className="px-7 py-2.5 border-y border-border flex items-center justify-between gap-4">
         <span className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted hidden sm:inline">
           { view === "gallery" ? "Hover to pause · Click to explore" : "Hover to preview · Click to open" }
         </span>
@@ -64,7 +64,7 @@ const HomeShowcase = ({ projects }) => {
         { view === "gallery" ? <InfiniteCarousel projects={projects} /> : <ProjectIndex projects={projects} /> }
       </section>
 
-      <footer className="px-7 py-4 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
+      <footer className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{projectCount} Selected Works</span>
           <a 

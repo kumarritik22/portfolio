@@ -74,7 +74,7 @@ const CarouselCard = ({ project, onHoverStart, onHoverEnd }) => {
     >
         {/* Title Panel */}
         <div
-            style={{ bottom: "calc(100% + 1.5rem)" }}
+            style={{ bottom: "calc(100% + 0.75rem)" }}
             className="titlePanel absolute left-0 pointer-events-none flex flex-col gap-1"
         >
             <TextReveal 
