@@ -23,9 +23,20 @@ const HomeShowcase = ({ projects }) => {
     const projectCount = String(projects.length).padStart(2, "0");
 
   return (
-    <div>
-      
-    </div>
+    <main className="min-h-screen w-full flex flex-col bg-background pt-24 justify-between">
+      <section className="px-7 mb-10">
+          <div className="flex items-center gap-2.5 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <TextReveal splitBy="words" delay={0.1}>
+              <span className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">Full-Stack Developer · Open to Work</span>
+            </TextReveal>
+          </div>
+
+        <TextReveal splitBy="words" delay={0.1}>
+          <h1 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-foreground max-w-3xl">Building calm, fast web apps — from <em className="italic">interfaces</em> to <em className="italic">APIs</em>.</h1>
+        </TextReveal>
+      </section>
+    </main>
   )
 }
 
