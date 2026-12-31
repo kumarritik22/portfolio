@@ -67,11 +67,31 @@ const HomeShowcase = ({ projects }) => {
       <footer className="px-7 py-4 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{projectCount} Selected Works</span>
-          <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">GitHub ↗</a>
-          <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">LinkedIn ↗</a>
+          <a 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="hover:text-foreground transition-colors"
+          >
+            GitHub ↗
+          </a>
+          <a 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="hover:text-foreground transition-colors"
+          >
+            LinkedIn ↗
+          </a>
         </div>
 
-        <Link href="/contact" onClick={(e) => handleLinkClick(e, "/contact")} className="text-foreground hover:text-accent transition-colors">Get in Touch →</Link>
+        <Link 
+          href="/contact" 
+          onClick={(e) => handleLinkClick(e, "/contact")} 
+          className="text-foreground hover:text-accent transition-colors"
+        >
+          Get in Touch →
+        </Link>
       </footer>
     </main>
   )
