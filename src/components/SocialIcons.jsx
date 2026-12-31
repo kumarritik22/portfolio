@@ -6,12 +6,15 @@ const ICON_MAP = {
     x: RiTwitterXFill,
 };
 
-const SocialIcons = () => {
-  return (
-    <div>
-        
-    </div>
-  )
+const SocialIcons = ({ name, className = "w-4 h-4" }) => {
+
+    const Icon = ICON_MAP[name];
+
+    if (!Icon) {
+        return null;
+    }
+
+  return <Icon className={className} aria-hidden="true" />
 }
 
 export default SocialIcons
