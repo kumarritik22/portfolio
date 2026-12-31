@@ -59,6 +59,9 @@ const HomeShowcase = ({ projects }) => {
           </button>
         </div>
       </div>
+      <section className="w-full flex flex-1 items-center py-8 overflow-x-clip" aria-label="Selected projects">
+        { view === "gallery" ? <InfiniteCarousel projects={projects} /> : <ProjectIndex projects={projects} /> }
+      </section>
     </main>
   )
 }
