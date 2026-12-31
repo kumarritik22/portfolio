@@ -33,7 +33,7 @@ const InfiniteCarousel = ({ projects }) => {
 
   return (
     <div
-        style={{ padding: `${TRACK_H * 0.5}px 0 24px` }}
+        style={{ padding: "72px 0 24px" }}
         className="overflow-hidden"
     >
         <div 
