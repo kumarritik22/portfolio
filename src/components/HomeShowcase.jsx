@@ -42,9 +42,21 @@ const HomeShowcase = ({ projects }) => {
           { view === "gallery" ? "Hover to pause · Click to explore" : "Hover to preview · Click to open" }
         </span>
         <div className="flex items-center gap-5 sm:ml-0 ml-auto" role="group" aria-label="Project view mode">
-          <button type="button" aria-pressed={view === "gallery"} onClick={() => { setView("gallery") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "gallery" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}>Gallery</button>
+          <button 
+            type="button" 
+            aria-pressed={view === "gallery"} 
+            onClick={() => { setView("gallery") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "gallery" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}
+          >
+            Gallery
+          </button>
 
-          <button type="button" aria-pressed={view === "index"} onClick={() => { setView("index") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "index" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}>Index</button>
+          <button 
+            type="button" 
+            aria-pressed={view === "index"} 
+            onClick={() => { setView("index") }} className={`cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] transition-colors ${view === "index" ? "text-foreground underline underline-offset-4 decoration-accent" : "text-muted hover:text-foreground"}`}
+          >
+            Index
+          </button>
         </div>
       </div>
     </main>
