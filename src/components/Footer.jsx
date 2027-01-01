@@ -113,6 +113,9 @@ const Footer = ({ variant="minimal", meta }) => {
                 <button type="button" className="cursor-pointer border border-border px-4 py-2 font-mono text-[0.72rem] tracking-[0.06em] text-foreground hover:border-foreground transition-colors flex items-center gap-2">
                     <RiCheckLine /> Copied || <RiFileCopyLine /> {CONTACT_EMAIL}
                 </button>
+                <button type="button" onClick={handleScrollTop} className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted hover:text-foreground transition-colors cursor-pointer">
+                    <RiArrowUpLine className="w-3.5 h-3.5" />
+                </button>
             </div>
         </footer>
     );
