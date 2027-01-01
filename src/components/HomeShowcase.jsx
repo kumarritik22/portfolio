@@ -1,25 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import InfiniteCarousel from "./InfiniteCarousel.jsx";
 import ProjectIndex from "./ProjectIndex.jsx";
 import TextReveal from "./TextReveal.jsx";
-import useViewTransition from "@/hooks/useViewTransition.js";
-import { socials } from "@/data/socials.js";
-
+import Footer from "./Footer.jsx";
 
 const HomeShowcase = ({ projects }) => {
 
     const [view, setView] = useState("gallery");
-
-    const { navigateTo } = useViewTransition();
-
-    const handleLinkClick = (e, href) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        navigateTo(href);
-    };
 
     const projectCount = String(projects.length).padStart(2, "0");
 
@@ -65,30 +54,7 @@ const HomeShowcase = ({ projects }) => {
         { view === "gallery" ? <InfiniteCarousel projects={projects} /> : <ProjectIndex projects={projects} /> }
       </section>
 
-      <footer className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span>{projectCount} Selected Works</span>
-          {socials.map((social) => (
-            <a 
-              key={social.id}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-            >
-              {social.label} ↗
-            </a>
-          ))}
-        </div>
-
-        <Link 
-          href="/contact" 
-          onClick={(e) => handleLinkClick(e, "/contact")} 
-          className="text-foreground hover:text-accent transition-colors"
-        >
-          Get in Touch →
-        </Link>
-      </footer>
+      <Footer variant="minimal" meta={`${projectCount} Selected Works`} />
     </main>
   )
 }
