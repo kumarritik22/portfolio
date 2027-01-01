@@ -8,7 +8,7 @@ import useViewTransition from "@/hooks/useViewTransition.js";
 import { useEffect, useState } from "react";
 import { RiFileCopyLine, RiCheckLine, RiArrowUpLine } from "@remixicon/react";
 
-const CONTACT_EMAIL = "ritikkumarsv3502523@gmail.com";
+const CONTACT_EMAIL = "ritik.kumar22@outlook.com";
 
 const Footer = ({ variant="minimal", meta }) => {
 
@@ -25,36 +25,40 @@ const Footer = ({ variant="minimal", meta }) => {
 
     const showContactCta = pathname !== "/contact";
 
-    useState("");
+    const [time, setTime] = useState("");
 
     const [copied, setCopied] = useState(false);
 
     useEffect(() => {
-      const updateTime = () => {
-        new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true })
-      }
-    }, []);
+        if (variant !== "full") return;
 
-    const intervalId = setInterval((updateTime) => {
+        const updateTime = () => {
+            setTime(
+            new Date().toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true,
+            })
+            );
+        };
+
         updateTime();
-
-        if (variant === "full") {
-            clearInterval(intervalId);
-        }
-    }, 30000);
+        const intervalId = setInterval(updateTime, 30000);
+        return () => clearInterval(intervalId);
+    }, [variant]);
     
     const handleCopyEmail = async () => {
         try {
             await navigator.clipboard.writeText(CONTACT_EMAIL);
-            setCopied(true); 
+            setCopied(true);
+            setTimeout(() => {
+            setCopied(false);
+            }, 2000);
         } catch (error) {
-            console.error("Error occurred while copying email.");
+            console.error("Error occurred while copying email:", error);
         }
     };
-
-    setTimeout(() => {
-        setCopied(false);
-    }, 2000);
 
     const handleScrollTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" })
@@ -92,8 +96,7 @@ const Footer = ({ variant="minimal", meta }) => {
             )}
         </div>
     )
-
-  if (variant === "minimal") return <footer>{bottomBar}</footer>
+    if (variant === "minimal") return <footer>{bottomBar}</footer>
 }
 
 export default Footer
