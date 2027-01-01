@@ -101,10 +101,18 @@ const Footer = ({ variant="minimal", meta }) => {
     return (
         <footer className="border-t border-border bg-background w-full">
             <div className="px-7 pt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true">Open to Work</span>
-                <div>
-                    Noida, IN · {time} IST
-                </div>
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                <div>AVAILABLE FOR ROLES · OPEN TO WORK</div>
+                <div>Noida, IN · {time} IST</div>
+            </div>
+
+            <div className="left px-7 py-14 md:py-20 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.98] tracking-[-0.02em] text-foreground">"Let's build something" + <br /> + "worth " + <em className="italic">remembering</em> + "."</h2>
+            </div>
+            <div className="flex flex-col items-start md:items-end gap-4">
+                <button type="button" className="cursor-pointer border border-border px-4 py-2 font-mono text-[0.72rem] tracking-[0.06em] text-foreground hover:border-foreground transition-colors flex items-center gap-2">
+                    <RiCheckLine /> Copied || <RiFileCopyLine /> {CONTACT_EMAIL}
+                </button>
             </div>
         </footer>
     );
