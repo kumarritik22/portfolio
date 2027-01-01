@@ -8,15 +8,16 @@ import useViewTransition from "@/hooks/useViewTransition.js";
 
 const Footer = ({ variant = "minimal", meta }) => {
 
-    const { pathname } = usePathname();
+    const pathname = usePathname();
     const { navigateTo } = useViewTransition();
 
     const handleLinkClick = (e, href) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)return;
         e.preventDefault();
         navigateTo(href);
     };
 
-    const leftLabel = meta ?? `\© ${new Date().getFullYear()} Ritik Kumar`;
+    const leftLabel = meta ?? `© ${new Date().getFullYear()} Ritik Kumar`;
 
     const showContactCta = pathname !== "/contact";
 
@@ -36,23 +37,24 @@ const Footer = ({ variant = "minimal", meta }) => {
                             title={social.label}
                             className="text-foreground opacity-45 hover:opacity-100 transition-opacity duration-300"
                         >
-                            {<SocialIcons name={social.icon} className="w-4 h-4" />}
+                            <SocialIcons name={social.icon} className="w-4 h-4" />
                         </a>
                     ))}
                 </div>
-                <div>
-                    <Link href="/contact" 
-                        className="text-foreground hover:text-accent transition-colors"
-                        onClick={(e) => handleLinkClick(e, "/contact")}
-                    >
-                    </Link>
-                </div>
+            </div>
+            <div>
+                <Link href="/contact" 
+                    className="text-foreground hover:text-accent transition-colors"
+                    onClick={(e) => handleLinkClick(e, "/contact")}
+                >
+                    Get in Touch →
+                </Link>
             </div>
         </div>
     )
 
 
-  return {bottomBar}
+  return <footer>{bottomBar}</footer>
 }
 
 export default Footer
