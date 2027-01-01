@@ -11,7 +11,7 @@ const Footer = ({ variant = "minimal", meta }) => {
     const { pathname } = usePathname();
     const { navigateTo } = useViewTransition();
 
-    const handleLinkCircle = (e, href) => {
+    const handleLinkClick = (e, href) => {
         e.preventDefault();
         navigateTo(href);
     };
@@ -20,12 +20,39 @@ const Footer = ({ variant = "minimal", meta }) => {
 
     const showContactCta = pathname !== "/contact";
 
+    const bottomBar = (
+        <div className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span>{leftLabel}</span>
+                <span className="h-3 w-px bg-border" aria-hidden="true"></span>
+                <div className="flex items-center gap-4">
+                    {socials.map((social) => (
+                        <a
+                            key={social.id}
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.label}
+                            title={social.label}
+                            className="text-foreground opacity-45 hover:opacity-100 transition-opacity duration-300"
+                        >
+                            {<SocialIcons name={social.icon} className="w-4 h-4" />}
+                        </a>
+                    ))}
+                </div>
+                <div>
+                    <Link href="/contact" 
+                        className="text-foreground hover:text-accent transition-colors"
+                        onClick={(e) => handleLinkClick(e, "/contact")}
+                    >
+                    </Link>
+                </div>
+            </div>
+        </div>
+    )
 
-  return (
-    <div>
-      
-    </div>
-  )
+
+  return {bottomBar}
 }
 
 export default Footer
