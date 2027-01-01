@@ -12,7 +12,7 @@ const Footer = ({ variant = "minimal", meta }) => {
     const { navigateTo } = useViewTransition();
 
     const handleLinkClick = (e, href) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         navigateTo(href);
     };
@@ -23,7 +23,7 @@ const Footer = ({ variant = "minimal", meta }) => {
 
     const bottomBar = (
         <div className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="left-side flex flex-wrap items-center gap-x-4 gap-y-2">
                 <span>{leftLabel}</span>
                 <span className="h-3 w-px bg-border" aria-hidden="true"></span>
                 <div className="flex items-center gap-4">
@@ -42,14 +42,15 @@ const Footer = ({ variant = "minimal", meta }) => {
                     ))}
                 </div>
             </div>
-            <div>
-                <Link href="/contact" 
+            {showContactCta && (
+                <Link 
+                    href="/contact" 
                     className="text-foreground hover:text-accent transition-colors"
                     onClick={(e) => handleLinkClick(e, "/contact")}
                 >
                     Get in Touch →
                 </Link>
-            </div>
+            )}
         </div>
     )
 
