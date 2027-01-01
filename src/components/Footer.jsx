@@ -5,8 +5,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import SocialIcons from "./SocialIcons.jsx";
 import useViewTransition from "@/hooks/useViewTransition.js";
+import { useEffect, useState } from "react";
+import { RiFileCopyLine, RiCheckLine, RiArrowUpLine } from "@remixicon/react";
 
-const Footer = ({ variant = "minimal", meta }) => {
+const CONTACT_EMAIL = "ritikkumarsv3502523@gmail.com";
+
+const Footer = ({ variant="minimal", variant="full" }) => {
+
+    useState("");
+
+    const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+      const updateTime = () => {
+        new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true })
+      }
+    }, []);
+
+    const intervalId = setInterval((updateTime) => {
+        updateTime();
+
+        if (variant === "full") {
+            clearInterval(intervalId);
+        }
+    }, 30000);
+    
+    
 
     const pathname = usePathname();
     const { navigateTo } = useViewTransition();

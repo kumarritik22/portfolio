@@ -52,7 +52,7 @@ const HomeShowcase = ({ projects }) => {
         { view === "gallery" ? <InfiniteCarousel projects={projects} /> : <ProjectIndex projects={projects} /> }
       </section>
 
-      <Footer variant = "minimal" />
+      <Footer variant="minimal" />
     </main>
   )
 }
