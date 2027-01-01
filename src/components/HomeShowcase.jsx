@@ -10,8 +10,6 @@ const HomeShowcase = ({ projects }) => {
 
     const [view, setView] = useState("gallery");
 
-    const projectCount = String(projects.length).padStart(2, "0");
-
   return (
     <main className="min-h-screen w-full flex flex-col bg-background pt-18 justify-between">
       <section className="px-7 mb-4">
@@ -54,7 +52,7 @@ const HomeShowcase = ({ projects }) => {
         { view === "gallery" ? <InfiniteCarousel projects={projects} /> : <ProjectIndex projects={projects} /> }
       </section>
 
-      <Footer variant="minimal" meta={`${projectCount} Selected Works`} />
+      <Footer variant = "minimal" />
     </main>
   )
 }
