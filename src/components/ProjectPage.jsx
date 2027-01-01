@@ -4,6 +4,7 @@ import { useRef } from "react";
 import TextReveal from "./TextReveal.jsx";
 import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap.js";
 import useViewTransition from "@/hooks/useViewTransition.js";
+import Footer from "./Footer.jsx";
 
 const ProjectPage = ({ project, nextProject }) => {
     const containerRef = useRef(null);
@@ -112,18 +113,21 @@ const ProjectPage = ({ project, nextProject }) => {
                     </section>
                 )
             })}
-            <footer className="relative z-10 bg-background h-screen w-full flex flex-col items-center justify-center gap-3">
-                <span className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
-                    Next Project
-                </span>
-                <button
-                    type="button"
-                    onClick={handleClick}
-                    className="cursor-pointer font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-none text-foreground hover:text-accent hover:italic transition-colors"
-                >
-                    {nextProject.title}
-                </button>
-            </footer>
+            <div className="relative z-10 bg-background w-full">
+                <div className="py-24 flex flex-col items-center justify-center gap-3">
+                    <span className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
+                        Next Project
+                    </span>
+                    <button
+                        type="button"
+                        onClick={handleClick}
+                        className="cursor-pointer font-display text-[clamp(2.25rem,5vw,4.25rem)] leading-none text-foreground hover:text-accent hover:italic transition-colors"
+                    >
+                        {nextProject.title}
+                    </button>
+                </div>
+                <Footer variant="full" />
+            </div>
         </main>
     </>
   )
