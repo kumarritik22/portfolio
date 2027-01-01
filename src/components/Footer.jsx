@@ -96,7 +96,18 @@ const Footer = ({ variant="minimal", meta }) => {
             )}
         </div>
     )
-    if (variant === "minimal") return <footer>{bottomBar}</footer>
+    if (variant === "minimal") return <footer>{bottomBar}</footer>;
+
+    return (
+        <footer className="border-t border-border bg-background w-full">
+            <div className="px-7 pt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true">Open to Work</span>
+                <div>
+                    Noida, IN · {time} IST
+                </div>
+            </div>
+        </footer>
+    );
 }
 
 export default Footer
