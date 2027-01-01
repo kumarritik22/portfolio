@@ -10,7 +10,7 @@ import { RiFileCopyLine, RiCheckLine, RiArrowUpLine } from "@remixicon/react";
 
 const CONTACT_EMAIL = "ritikkumarsv3502523@gmail.com";
 
-const Footer = ({ variant="minimal", variant="full" }) => {
+const Footer = ({ variant="minimal", meta }) => {
 
     const pathname = usePathname();
     const { navigateTo } = useViewTransition();
@@ -56,6 +56,10 @@ const Footer = ({ variant="minimal", variant="full" }) => {
         setCopied(false);
     }, 2000);
 
+    const handleScrollTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" })
+    };
+
     const bottomBar = (
         <div className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
             <div className="left-side flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -89,8 +93,7 @@ const Footer = ({ variant="minimal", variant="full" }) => {
         </div>
     )
 
-
-  return <footer>{bottomBar}</footer>
+  if (variant === "minimal") return <footer>{bottomBar}</footer>
 }
 
 export default Footer
