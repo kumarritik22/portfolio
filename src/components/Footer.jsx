@@ -12,6 +12,19 @@ const CONTACT_EMAIL = "ritikkumarsv3502523@gmail.com";
 
 const Footer = ({ variant="minimal", variant="full" }) => {
 
+    const pathname = usePathname();
+    const { navigateTo } = useViewTransition();
+
+    const handleLinkClick = (e, href) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigateTo(href);
+    };
+
+    const leftLabel = meta ?? `© ${new Date().getFullYear()} Ritik Kumar`;
+
+    const showContactCta = pathname !== "/contact";
+
     useState("");
 
     const [copied, setCopied] = useState(false);
@@ -30,20 +43,18 @@ const Footer = ({ variant="minimal", variant="full" }) => {
         }
     }, 30000);
     
-    
-
-    const pathname = usePathname();
-    const { navigateTo } = useViewTransition();
-
-    const handleLinkClick = (e, href) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        navigateTo(href);
+    const handleCopyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(CONTACT_EMAIL);
+            setCopied(true); 
+        } catch (error) {
+            console.error("Error occurred while copying email.");
+        }
     };
 
-    const leftLabel = meta ?? `© ${new Date().getFullYear()} Ritik Kumar`;
-
-    const showContactCta = pathname !== "/contact";
+    setTimeout(() => {
+        setCopied(false);
+    }, 2000);
 
     const bottomBar = (
         <div className="px-7 py-3 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-muted">
